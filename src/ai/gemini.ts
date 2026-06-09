@@ -43,7 +43,7 @@ Format your response strictly as valid JSON with NO markdown tags or backticks a
 }`;
 
     const response = await ai.models.generateContent({
-      model: "gemini-3.5-flash",
+      model: "gemini-2.0-flash",
       contents: prompt,
     });
 
@@ -84,7 +84,7 @@ Recent Notes: ${leadNotes}
 Output only the precise copy response text, ready to email or DM to the customer. Keep it personal, punchy, and concise (under 120 words).`;
 
     const response = await ai.models.generateContent({
-      model: "gemini-3.5-flash",
+      model: "gemini-2.0-flash",
       contents: prompt,
     });
 
@@ -125,7 +125,7 @@ Format your response strictly as valid JSON with NO markdown tags or backticks a
 }`;
 
     const response = await ai.models.generateContent({
-      model: "gemini-3.5-flash",
+      model: "gemini-2.0-flash",
       contents: prompt,
     });
 

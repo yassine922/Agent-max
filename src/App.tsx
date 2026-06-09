@@ -223,7 +223,7 @@ const MainLayout: React.FC = () => {
             <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse shrink-0"></span>
             <div className="truncate">
               <span className="text-slate-200 font-bold block truncate">{t('geminiCloudGate')}</span>
-              <span className="text-[9.5px] text-slate-500 block truncate">Models: gemini-3.5-flash</span>
+              <span className="text-[9.5px] text-slate-500 block truncate">Models: gemini-2.0-flash</span>
             </div>
           </div>
         </aside>

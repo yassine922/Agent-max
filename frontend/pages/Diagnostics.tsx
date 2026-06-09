@@ -302,7 +302,7 @@ export const Diagnostics: React.FC = () => {
             <Cpu className="w-5 h-5 text-pink-500" />
           </div>
           <div>
-            <span className="text-sm font-bold text-slate-200 block">gemini-3.5-flash API</span>
+            <span className="text-sm font-bold text-slate-200 block">gemini-2.0-flash API</span>
             <div className="mt-2.5">
               {getStatusBadge(data?.geminiApiStatus || 'not_configured')}
             </div>

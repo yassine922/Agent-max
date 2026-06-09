@@ -2,25 +2,26 @@ import express from 'express';
 import path from 'path';
 import fs from 'fs';
 import { createServer as createViteServer } from 'vite';
-import { db, auth } from './src/db/firebase.ts';
-import { createUserWithEmailAndPassword } from 'firebase/auth';
-import { 
-  collection, 
-  getDocs, 
-  doc, 
-  setDoc, 
-  updateDoc, 
-  addDoc, 
-  deleteDoc, 
-  query, 
-  where 
-} from 'firebase/firestore';
-import { 
-  generateAlicampaignBrief, 
-  generateLeadResponse, 
+// Firebase imports kept optional - dev mode uses local JSON DB
+// import { db, auth } from './src/db/firebase.ts';
+// import { createUserWithEmailAndPassword } from 'firebase/auth';
+// import {
+//   collection,
+//   getDocs,
+//   doc,
+//   setDoc,
+//   updateDoc,
+//   addDoc,
+//   deleteDoc,
+//   query,
+//   where
+// } from 'firebase/firestore';
+import {
+  generateAlicampaignBrief,
+  generateLeadResponse,
   runAgentAuditTask,
   getGeminiClient
-} from './src/ai/gemini.ts';
+} from './backend/services/geminiService.ts';
 
 interface InMemoryDB {
   user: {
@@ -832,7 +833,7 @@ async function startServer() {
         "Generate Campaign AI",
         "Campaigns",
         inMemoryDB.user.name,
-        `Generated Campaign '${newCamp.name}' from brief: "${brief}" via Gemini model gemini-3.5-flash`
+        `Generated Campaign '${newCamp.name}' from brief: "${brief}" via Gemini model gemini-2.0-flash`
       );
 
       return res.json({ success: true, campaign: newCamp });

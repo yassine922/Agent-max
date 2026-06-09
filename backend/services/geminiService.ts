@@ -71,7 +71,7 @@ export async function generateContentIdea(topic: string, platform: string): Prom
 
   try {
     const response = await client.models.generateContent({
-      model: "gemini-3.5-flash",
+      model: "gemini-2.0-flash",
       contents: prompt,
       config: {
         responseMimeType: "application/json",
@@ -129,7 +129,7 @@ export async function writePlatformPost(theme: string, platform: string, tone: s
 
   try {
     const response = await client.models.generateContent({
-      model: "gemini-3.5-flash",
+      model: "gemini-2.0-flash",
       contents: prompt,
       config: {
         responseMimeType: "application/json",
@@ -180,7 +180,7 @@ export async function generateAdCopy(productName: string, productDescription: st
 
   try {
     const response = await client.models.generateContent({
-      model: "gemini-3.5-flash",
+      model: "gemini-2.0-flash",
       contents: prompt,
       config: {
         responseMimeType: "application/json",
@@ -239,7 +239,7 @@ export async function generateMarketingCampaign(brief: string, budget: number): 
 
   try {
     const response = await client.models.generateContent({
-      model: "gemini-3.5-flash",
+      model: "gemini-2.0-flash",
       contents: prompt,
       config: {
         responseMimeType: "application/json",
@@ -297,7 +297,7 @@ export async function rephraseContentText(originalText: string, targetStyle: str
 
   try {
     const response = await client.models.generateContent({
-      model: "gemini-3.5-flash",
+      model: "gemini-2.0-flash",
       contents: prompt,
     });
     return response.text?.trim() || originalText;
@@ -343,7 +343,7 @@ export async function executeAuditOrReportingTask(taskType: string, taskTitle: s
 
   try {
     const response = await client.models.generateContent({
-      model: "gemini-3.5-flash",
+      model: "gemini-2.0-flash",
       contents: prompt,
       config: {
         responseMimeType: "application/json",
@@ -367,3 +367,58 @@ export async function executeAuditOrReportingTask(taskType: string, taskTitle: s
     throw new Error("AI Agent was unable to complete the background execution successfully.");
   }
 }
+
+/**
+ * Legacy / server.ts-facing aliases — keep backwards compatibility with
+ * the original `src/ai/gemini.ts` interface used by server.ts.
+ */
+
+export async function generateAlicampaignBrief(brief: string, budget: number): Promise<{
+  campaignName: string;
+  strategicTimeline: string[];
+  suggestedAdSets: { name: string; dailyBudget: number; targeting: string }[];
+}> {
+  // Reuse the existing structured campaign generator
+  return generateMarketingCampaign(brief, budget);
+}
+
+export async function generateLeadResponse(
+  name: string,
+  notes: string,
+  source: string
+): Promise<string> {
+  const client = getGeminiClient();
+  const prompt = `You are a friendly B2B sales assistant. Write a short, warm, personalized follow-up message to a new lead.
+  Lead name: ${name}
+  Lead source: ${source}
+  Internal notes: ${notes}
+  Output ONLY the message text, no quotes, no preamble.`;
+
+  if (!client) {
+    return `Hi ${name}! 👋 Thanks for your interest via ${source}. I'd love to learn more about what you're working on — got 10 minutes this week for a quick chat? ${notes ? `I read your note: ${notes}` : ""}`.trim();
+  }
+
+  try {
+    const response = await client.models.generateContent({
+      model: "gemini-2.0-flash",
+      contents: prompt,
+    });
+    return response.text?.trim() || `Hi ${name}, thanks for reaching out!`;
+  } catch (error) {
+    console.error("Gemini generateLeadResponse error:", error);
+    return `Hi ${name}, thanks for your interest! We'll be in touch shortly.`;
+  }
+}
+
+export async function runAgentAuditTask(
+  taskTitle: string,
+  description: string,
+  taskType: string
+): Promise<{
+  reportText: string;
+  actionItems: string[];
+}> {
+  return executeAuditOrReportingTask(taskType, taskTitle, description);
+}
+
+export { getGeminiClient };
