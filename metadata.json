@@ -1,0 +1,6 @@
+{
+  "name": "AI Marketing Agent Platform",
+  "description": "A comprehensive SaaS platform helping small businesses manage digital marketing campaigns, automate content generation, score leads, and execute autonomous tasks using Gemini.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

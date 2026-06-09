@@ -1,0 +1,145 @@
+{
+  "entities": {
+    "User": {
+      "title": "User Profile",
+      "description": "User account information and organization link",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "email": { "type": "string" },
+        "name": { "type": "string" },
+        "role": { "type": "string" },
+        "organizationId": { "type": "string" }
+      },
+      "required": ["id", "email", "name", "role", "organizationId"]
+    },
+    "Organization": {
+      "title": "Organization",
+      "description": "Organization details and SaaS subscription tier",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "tier": { "type": "string" }
+      },
+      "required": ["id", "name", "tier"]
+    },
+    "SocialAccount": {
+      "title": "Social Account",
+      "description": "Connected social media or ad network account",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "platform": { "type": "string", "enum": ["facebook", "instagram", "google_ads"] },
+        "username": { "type": "string" },
+        "avatarUrl": { "type": "string" },
+        "status": { "type": "string", "enum": ["connected", "disconnected"] },
+        "connectedAt": { "type": "string" }
+      },
+      "required": ["id", "platform", "username", "status"]
+    },
+    "Campaign": {
+      "title": "Campaign",
+      "description": "Ad campaign performance and settings",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "platform": { "type": "string", "enum": ["facebook", "instagram", "google_ads", "multi"] },
+        "status": { "type": "string", "enum": ["active", "paused", "completed", "draft"] },
+        "budget": { "type": "number" },
+        "spent": { "type": "number" },
+        "impressions": { "type": "number" },
+        "clicks": { "type": "number" },
+        "conversions": { "type": "number" },
+        "startDate": { "type": "string" },
+        "endDate": { "type": "string" },
+        "aiOptimizationNotes": { "type": "string" },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["id", "name", "platform", "status", "budget", "spent"]
+    },
+    "ContentPost": {
+      "title": "Content Post",
+      "description": "Content studio template or social media post record",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "body": { "type": "string" },
+        "platform": { "type": "string", "enum": ["facebook", "instagram", "multi"] },
+        "scheduledFor": { "type": "string" },
+        "status": { "type": "string", "enum": ["published", "scheduled", "draft", "suggested"] },
+        "hashtags": { "type": "string" },
+        "imageUrl": { "type": "string" },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["id", "title", "body", "platform", "status"]
+    },
+    "Lead": {
+      "title": "Lead",
+      "description": "Potential client or conversion lead with scoring statistics",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "email": { "type": "string" },
+        "phone": { "type": "string" },
+        "source": { "type": "string" },
+        "score": { "type": "number" },
+        "status": { "type": "string", "enum": ["new", "contacted", "negotiating", "won", "lost"] },
+        "notes": { "type": "string" },
+        "aiResponseSuggestion": { "type": "string" },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["id", "name", "email", "source", "score", "status"]
+    },
+    "AgentTask": {
+      "title": "Agent Task",
+      "description": "Autonomous background marketing agent activity queue",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "type": { "type": "string", "enum": ["audit", "optimization", "generation", "reporting"] },
+        "status": { "type": "string", "enum": ["pending_approval", "running", "completed", "failed", "scheduled"] },
+        "requestedBy": { "type": "string" },
+        "approved": { "type": "boolean" },
+        "resultReport": { "type": "string" },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["id", "title", "description", "type", "status", "approved"]
+    }
+  },
+  "firestore": {
+    "users": {
+      "schema": "User",
+      "description": "Corporate administrator users"
+    },
+    "organizations": {
+      "schema": "Organization",
+      "description": "Corporate client organizations"
+    },
+    "accounts": {
+      "schema": "SocialAccount",
+      "description": "Mapped social media ad asset adapters"
+    },
+    "campaigns": {
+      "schema": "Campaign",
+      "description": "Marketing ad network campaigns and clicks"
+    },
+    "content_posts": {
+      "schema": "ContentPost",
+      "description": "Social media content marketing records"
+    },
+    "leads": {
+      "schema": "Lead",
+      "description": "Qualified scoring audience leads list"
+    },
+    "agent_tasks": {
+      "schema": "AgentTask",
+      "description": "Command list for AI autonomous worker loops"
+    }
+  }
+}
